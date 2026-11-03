@@ -20,7 +20,7 @@
 
         <label for="nombre">Nombre</label>
         <!--        <input type="text" id="nombre" name="nombre" th:value="${nombre}">-->
-        <input type="text" id="nombre" th:field="*{nombre}">
+        <input type="text" id="nombre" th:field="*{nombre} ">
         <div class="error-msg" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">error genérico</div>
 
         <label for="email">Email</label>

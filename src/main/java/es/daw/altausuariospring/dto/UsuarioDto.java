@@ -1,9 +1,6 @@
 package es.daw.altausuariospring.dto;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.*;
 
 import java.util.ArrayList;
@@ -20,7 +17,7 @@ public class UsuarioDto {
 //    @Size(min = 3, max = 10, message = "El nombre debe tener al menos {min} caracteres y {max} caracteres como máximo")
     //@Pattern('')
     @NotBlank(message = "{usuario.nombre.obligatorio}")
-    @Size(min = 3, max = 10, message = "{usuario.nombre.tamano}")
+    @Size(min = 2, max = 50, message = "{usuario.nombre.tamano}")
     private String nombre;
 
     @NotBlank(message = "{usuario.email.obligatorio}")
@@ -30,6 +27,7 @@ public class UsuarioDto {
     @NotBlank(message = "{usuario.tecnologia.obligatoria}")
     private String tecnologia;
 
+    @NotEmpty(message = "{usuario.niveles.obligatorio}")
     private List<String> niveles = new ArrayList<>();
 
 
