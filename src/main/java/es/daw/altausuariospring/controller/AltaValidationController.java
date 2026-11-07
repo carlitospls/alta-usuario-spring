@@ -25,6 +25,8 @@ public class AltaValidationController {
 
     // @ModelAttribute en un método, Spring lo ejecuta antes de cada método (endpoint) del controlador.
     // Añade el resultado al Model
+    // Versión 2 (con validación). Un solo @RequestMapping("/alta-validacion") en la clase; los métodos solo añaden GET/POST.
+    // Estas listas las prepara Spring antes de CADA método, también al volver con errores.
     @ModelAttribute("tecnologias")
     public List<String> getTecnologias() {
         return service.getTecnologias();
@@ -44,6 +46,8 @@ public class AltaValidationController {
 
 
     @PostMapping
+    // >>> EXAMEN [VALIDACIÓN]: @Valid + @ModelAttribute + BindingResult (justo detrás, sin nada en medio). Con errores se devuelve la
+    //     MISMA vista del formulario; el DTO conserva lo escrito y th:errors pinta los mensajes.
     public String procesarFormulario(
             @Valid @ModelAttribute("usuario") UsuarioDto usuario,
             // BindingResult guarda los errores de eso objeto.

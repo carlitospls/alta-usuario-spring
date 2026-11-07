@@ -16,6 +16,7 @@ public class GlobalExceptionHandler {
 
     private static final Logger LOG = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
+    // >>> EXAMEN [EXCEPCIÓN NUEVA]: @ControllerAdvice atrapa excepciones de TODOS los controladores. Para una nueva, copia este método.
     @ExceptionHandler(FicheroNoEncontradoException.class)
     public String gestionarErrorFichero(FicheroNoEncontradoException ex, Model model) {
         LOG.error("Error con los ficheros de datos ", ex);

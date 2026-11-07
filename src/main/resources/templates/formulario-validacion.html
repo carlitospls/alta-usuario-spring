@@ -28,6 +28,8 @@
         <div class="error-msg" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">error genérico</div>
 
         <label for="tecnologia">Tecnología con la que más te gustaría trabajar</label>
+        <!-- >>> EXAMEN [CAMPO NUEVO]: copia el bloque de un campo (label + input/select + div de error con th:errors). th:field="*{campo}" debe -->
+        <!--     coincidir con el campo de UsuarioDto. Listas desplegables: <option th:each="x : ${lista}"> con la lista del @ModelAttribute. -->
         <select id="tecnologia" th:field="*{tecnologia}">
             <option th:each="t : ${tecnologias}"
                     th:value="${t}"

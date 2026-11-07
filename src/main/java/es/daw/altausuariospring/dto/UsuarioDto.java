@@ -16,6 +16,8 @@ public class UsuarioDto {
     //    @NotBlank(message = "Majete, no puede estar vacío el nombre!")
 //    @Size(min = 3, max = 10, message = "El nombre debe tener al menos {min} caracteres y {max} caracteres como máximo")
     //@Pattern('')
+    // >>> EXAMEN [VALIDACIÓN NUEVA]: anotación de Bean Validation + message="{clave}" (la clave va en messages.properties).
+    //     @NotBlank: texto no vacío | @Size(min,max) | @Email | @NotEmpty: lista no vacía | @Min/@Max: números | @Pattern(regexp).
     @NotBlank(message = "{usuario.nombre.obligatorio}")
     @Size(min = 2, max = 50, message = "{usuario.nombre.tamano}")
     private String nombre;

@@ -49,6 +49,8 @@ public class AltaController {
 //        return "index";              // → templates/index.html
 //    }
 
+    // Versión 1 (sin DTO): @GetMapping muestra el formulario y @PostMapping recibe los datos con @RequestParam.
+    // La misma URL /alta sirve para las dos cosas: lo que cambia es el método HTTP (GET para ver, POST para enviar).
     @GetMapping("/alta")
     public String mostrarFormulario(Model model) {
         // 1. Añadir al modelo las listas de tecnologías y niveles
